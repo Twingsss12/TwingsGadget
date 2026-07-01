@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twings Computer & Gadget Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="4.png">
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <div class="logo">Twings<span>Gadget</span></div>
+            <nav>
+                <button class="filter-btn active" data-category="all">Semua</button>
+                <button class="filter-btn" data-category="iphone">iPhone</button>
+                <button class="filter-btn" data-category="android">Android</button>
+                <button class="filter-btn" data-category="laptop">Laptop</button>
+            </nav>
+            <div class="cart-icon" id="cart-toggle">
+                🛒 <span id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Elevate Your Tech Style</h1>
+            <p>Dapatkan iPhone, Android, dan Laptop spesifikasi terbaik dengan garansi resmi.</p>
+        </div>
+    </section>
+
+    <main class="container">
+        <h2 class="section-title">Koleksi Gadget Terbaru</h2>
+        <div class="products-grid" id="products-container">
+            </div>
+    </main>
+
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-content">
+            <span class="close-modal" id="close-cart">&times;</span>
+            <h3>Keranjang Belanja</h3>
+            <div id="cart-items">
+                </div>
+            <div class="cart-total">
+                <strong>Total: </strong><span id="cart-total-price">Rp 0</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Checkout via WhatsApp</button>
+        </div>
+    </div>
+
+    <section class="about-hero">
+        <div class="container animate-up">
+            <h1>Tentang Twings Gadget</h1>
+            <p class="subtitle">Membangun Kepercayaan Melalui Teknologi Terbaik Sejak 2026</p>
+        </div>
+    </section>
+
+    <section class="about-story container">
+        <div class="story-grid">
+            <div class="story-text animate-up" style="animation-delay: 0.2s;">
+                <h2>Siapa Kami?</h2>
+                <p>Kami adalah destinasi utama untuk pemenuhan kebutuhan teknologi Anda, mulai dari iPhone, perangkat Android flagship, hingga laptop berspesifikasi tinggi untuk produktivitas maupun gaming.</p>
+                <p>Berawal dari komitmen untuk menghadirkan gawai berkualitas, kami fokus pada penyediaan produk original dengan garansi resmi dan pelayanan pasca-jual yang andal.</p>
+            </div>
+            <div class="story-stats animate-up" style="animation-delay: 0.4s;">
+                <div class="stat-card">
+                    <h3 class="stat-number" data-target="100">0</h3>
+                    <p>Produk Original</p>
+                </div>
+                <div class="stat-card">
+                    <h3 class="stat-number" data-target="5000">0</h3>
+                    <p>Pelanggan Puas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="values-section">
+        <div class="container">
+            <h2 class="section-title animate-up">Mengapa Memilih Kami?</h2>
+            <div class="values-grid">
+                
+                <div class="value-card animate-up" style="animation-delay: 0.2s;">
+                    <div class="value-icon">🏆</div>
+                    <h3>Kualitas Premium</h3>
+                    <p>Semua unit produk yang kami jual telah melalui proses seleksi ketat untuk memastikan fungsionalitas dan keasliannya.</p>
+                </div>
+
+                <div class="value-card animate-up" style="animation-delay: 0.4s;">
+                    <div class="value-icon">🛡️</div>
+                    <h3>Garansi Resmi</h3>
+                    <p>Ketenangan pikiran Anda adalah prioritas kami. Setiap pembelian dilindungi oleh garansi resmi dan bantuan klaim yang cepat.</p>
+                </div>
+
+                <div class="value-card animate-up" style="animation-delay: 0.6s;">
+                    <div class="value-icon">💬</div>
+                    <h3>Konsultasi Gratis</h3>
+                    <p>Bingung memilih spesifikasi yang tepat? Tim ahli kami siap membantu mencarikan gadget yang pas sesuai kebutuhan Anda.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <footer>
+        <p>&copy; 2026 Twings Computer & Gadget. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

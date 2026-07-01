@@ -1,0 +1,470 @@
+/* Reset & Variabel */
+/* GANTI BAGIAN :ROOT DI ATAS FILE style.css KAMU DENGAN INI */
+:root {
+    --bg-color: #0b0f17;       /* Hitam Matte / Obsidian Black */
+    --card-bg: rgba(255, 255, 255, 0.02); 
+    --card-border: rgba(255, 255, 255, 0.06);
+    --accent-color: #d97706;   /* Luxury Gold/Amber (Untuk harga & elemen penting) */
+    --emerald-green: #059669;  /* Premium Emerald Green (Pengganti warna biru) */
+    --text-main: #f8fafc;      
+    --text-muted: #94a3b8;     
+    --whatsapp-color: #16a34a; 
+}
+
+/* --- PENYESUAIAN WARNA NAVIGASI & TOMBOL --- */
+
+/* Logo Brand */
+.logo span {
+    color: var(--emerald-green); /* Mengubah teks "Gadget" menjadi Hijau Emerald */
+}
+
+/* Tombol Filter Kategori */
+nav .filter-btn:hover, nav .filter-btn.active {
+    color: #fff;
+    background-color: var(--emerald-green); /* Saat aktif menjadi Hijau Emerald */
+    box-shadow: 0 4px 15px rgba(5, 150, 105, 0.4);
+}
+
+/* Tombol Tambah ke Keranjang */
+.add-to-cart-btn {
+    background-color: rgba(255, 255, 255, 0.03);
+    color: var(--text-main);
+    border: 1px solid var(--card-border);
+}
+
+.add-to-cart-btn:hover {
+    background-color: var(--emerald-green); /* Saat di-hover berubah jadi Hijau Emerald */
+    color: #fff;
+    border-color: var(--emerald-green);
+    box-shadow: 0 4px 20px rgba(5, 150, 105, 0.4);
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* Header & Navigasi (Glassmorphic & Sticky) */
+header {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 18px 20px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.logo span {
+    color: var(--accent-color);
+}
+
+nav .filter-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 12px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+nav .filter-btn:hover, nav .filter-btn.active {
+    color: var(--bg-color);
+    background-color: var(--accent-color);
+    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+}
+
+.cart-icon {
+    font-size: 22px;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.2s ease;
+}
+
+/* Animasi pada Ikon Keranjang saat barang ditambahkan */
+.cart-icon.bump {
+    animation: bumpAnimation 0.4s ease-out;
+}
+
+#cart-count {
+    background-color: #ef4444;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 7px;
+    border-radius: 10px;
+    position: absolute;
+    top: -8px;
+    right: -10px;
+}
+
+/* Hero Banner Minimalis & Modern */
+.hero {
+    background: radial-gradient(circle at 50% 50%, rgba(0, 179, 255, 0.15) 0%, rgba(2, 31, 43, 0.255) 70%), rgb(0, 0, 0);
+    height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 15px;
+    background: linear-gradient(to right, #fff, var(--text-muted));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.hero-content p {
+    color: var(--text-muted);
+    font-size: 18px;
+    max-width: 600px;
+    margin: 0 auto;
+    animation: fadeInUp 1s ease forwards;
+}
+
+/* Grid & Animasi Kartu Produk */
+.section-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+    opacity: 0; /* Diatur oleh GSAP/JS untuk animasi fade-in */
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 1px rgba(56, 189, 248, 0.2);
+    border-color: rgba(56, 189, 248, 0.3);
+}
+
+.product-img-wrapper {
+    width: 100%;
+    height: 240px;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.01);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.product-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.5s cubic-bezier(0.15, 0.85, 0.45, 1);
+}
+
+.product-card:hover .product-img {
+    transform: scale(1.08) rotate(1deg); /* Animasi rotasi/skala halus pada produk */
+}
+
+.product-info {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.product-title {
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.product-price {
+    color: var(--accent-color);
+    font-weight: 700;
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.add-to-cart-btn {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--text-main);
+    border: 1px solid var(--card-border);
+    padding: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    margin-top: auto;
+}
+
+.add-to-cart-btn:hover {
+    background-color: var(--text-main);
+    color: var(--bg-color);
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.15);
+}
+
+/* Modal Keranjang Premium */
+.cart-modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(8px);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+.cart-content {
+    background: #1e293b;
+    border: 1px solid var(--card-border);
+    padding: 30px;
+    border-radius: 24px;
+    width: 90%;
+    max-width: 480px;
+    position: relative;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    animation: modalScaleUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.close-modal {
+    position: absolute;
+    top: 20px; right: 20px;
+    font-size: 24px; cursor: pointer;
+    color: var(--text-muted);
+    transition: color 0.2s;
+}
+.close-modal:hover { color: #fff; }
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0;
+    border-bottom: 1px solid var(--card-border);
+    padding-bottom: 12px;
+}
+
+.cart-total { margin: 25px 0; text-align: right; font-size: 18px; }
+.checkout-btn {
+    width: 100%; background-color: var(--whatsapp-color); color: white;
+    border: none; padding: 14px; border-radius: 14px; font-size: 16px; font-weight: 700; cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+}
+.checkout-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(34, 197, 94, 0.5); }
+
+footer { text-align: center; padding: 30px; margin-top: 60px; color: var(--text-muted); border-top: 1px solid var(--card-border); }
+.about-hero {
+    background: radial-gradient(circle at 50% 30%, rgba(5, 150, 105, 0.12) 0%, rgba(15, 23, 42, 0) 60%), #0b0f17;
+    text-align: center;
+    padding: 80px 20px 40px;
+}
+
+.about-hero h1 {
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 15px;
+}
+
+.about-hero .subtitle {
+    color: var(--accent-color);
+    font-weight: 600;
+    font-size: 18px;
+}
+
+/* Story Section */
+.story-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 50px;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.story-text h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.story-text p {
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.story-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding: 25px;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 36px;
+    color: var(--emerald-green);
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.stat-card p {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* Keunggulan Section */
+.values-section {
+    background: rgba(255, 255, 255, 0.01);
+    border-top: 1px solid var(--card-border);
+    padding: 60px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 40px;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.value-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.value-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(5, 150, 105, 0.3);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+.value-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.value-card h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.value-card p {
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--card-border);
+}
+
+/* ANIMASI MASUK */
+.animate-up {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.7s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* KEYFRAMES ANIMASI */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes modalScaleUp {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes bumpAnimation {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+/* Responsive Grid Adjustments */
+@media (max-width: 768px) {
+    .navbar { flex-direction: column; gap: 15px; }
+    .hero-content h1 { font-size: 34px; }
+}
